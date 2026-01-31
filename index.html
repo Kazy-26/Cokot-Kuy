@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="COKUY (Nasi Cokot) — Nasi hangat, lauk mantap, bikin nagih. Pesan cepat via WhatsApp!" />
+  <title>COKUY (Nasi Cokot) — Landing Page</title>
+
+  <style>
+    :root{
+      --red-900:#7a0b12;
+      --red-800:#9c0f19;
+      --red-700:#c1121f;
+      --red-500:#ff2a3b;
+      --cream:#fff5f5;
+      --white:#ffffff;
+      --text:#1f2937;
+      --muted:#6b7280;
+      --shadow: 0 18px 50px rgba(0,0,0,.14);
+      --shadow2: 0 10px 25px rgba(0,0,0,.10);
+      --radius: 22px;
+      --radius2: 16px;
+      --max: 1120px;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 10% -10%, rgba(255,42,59,.20), transparent 60%),
+        radial-gradient(900px 500px at 100% 0%, rgba(193,18,31,.18), transparent 55%),
+        linear-gradient(180deg, #fff, var(--cream));
+      overflow-x:hidden;
+    }
+    a{color:inherit; text-decoration:none}
+    .container{max-width:var(--max); margin:0 auto; padding:0 18px}
+
+    .topbar{
+      position:sticky;
+      top:0;
+      z-index:50;
+      backdrop-filter: blur(10px);
+      background: rgba(255,255,255,.72);
+      border-bottom: 1px solid rgba(0,0,0,.06);
+    }
+    .topbar-inner{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding: 12px 0;
+      gap: 12px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap: 12px;
+    }
+    .logo{
+      width:44px;height:44px;border-radius: 14px;
+      background: linear-gradient(135deg, var(--red-700), var(--red-500));
+      box-shadow: 0 10px 20px rgba(193,18,31,.22);
+      display:grid;place-items:center;overflow:hidden;
+      flex: 0 0 auto;
+    }
+
+    /* logo image */
+    .logo img{width:100%; height:100%; object-fit:cover; display:none}
+
+    .brand-title{display:flex;flex-direction:column;line-height:1.1}
+    .brand-title strong{font-size:14px}
+    .brand-title span{font-size:12px;color:var(--muted)}
+
+    nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    .navlink{padding: 10px 12px;border-radius:999px;font-size:13px;transition:.2s}
+    .navlink:hover{background: rgba(193,18,31,.08)}
+
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:8px;
+      padding:11px 14px;border-radius:999px;
+      border:1px solid rgba(0,0,0,.08);
+      background:var(--white);
+      box-shadow: 0 10px 20px rgba(0,0,0,.06);
+      font-weight:650;font-size:13px;
+      cursor:pointer;
+      transition: transform .15s ease, box-shadow .15s ease;
+      white-space:nowrap;
+    }
+    .btn:hover{transform: translateY(-1px); box-shadow: 0 14px 26px rgba(0,0,0,.10)}
+    .btn-primary{
+      border:none;
+      background: linear-gradient(135deg, var(--red-700), var(--red-500));
+      color:white;
+      box-shadow: 0 16px 34px rgba(193,18,31,.28);
+    }
+
+    .hero{padding: 42px 0 20px}
+    .hero-grid{display:grid;grid-template-columns: 1.15fr .85fr;gap:18px}
+    .hero-card{
+      background: rgba(255,255,255,.85);
+      border:1px solid rgba(0,0,0,.06);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:26px;
+    }
+    .badge{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:8px 12px;border-radius:999px;
+      background: rgba(193,18,31,.10);
+      color: var(--red-800);
+      font-weight:700;font-size:12px;
+    }
+    .hero h1{margin:14px 0 10px;font-size: clamp(28px, 4vw, 44px);line-height:1.06}
+    .hero p{margin:0;color:var(--muted);font-size:15px;line-height:1.6;max-width:56ch}
+    .hero-actions{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}
+    .meta{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
+    .chip{
+      display:flex;gap:8px;align-items:center;
+      padding:10px 12px;border-radius:999px;
+      background: rgba(255,255,255,.9);
+      border:1px solid rgba(0,0,0,.06);
+      box-shadow: 0 10px 22px rgba(0,0,0,.06);
+      font-size:13px;
+    }
+
+    /* ======= HERO SIDE (KANAN) ======= */
+    .hero-side{display:flex;flex-direction:column;gap:12px}
+
+    .mini-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .mini{
+      border-radius: var(--radius2);
+      background: rgba(255,255,255,.88);
+      border:1px solid rgba(0,0,0,.06);
+      box-shadow: 0 12px 28px rgba(0,0,0,.08);
+      padding:14px;
+      min-height:96px;
+    }
+    .mini strong{display:block;font-size:13px}
+    .mini span{display:block;margin-top:6px;font-size:12px;color:var(--muted)}
+
+    section{padding: 26px 0}
+    .section-title{display:flex;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+    .section-title h2{margin:0;font-size:20px}
+    .section-title p{margin:0;color:var(--muted);font-size:13px}
+
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .card{
+      background: rgba(255,255,255,.88);
+      border:1px solid rgba(0,0,0,.06);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow2);
+      padding:16px;
+    }
+    .menu-top{display:flex;justify-content:space-between;gap:10px}
+    .menu-name{font-weight:800}
+    .menu-price{font-weight:900;color:var(--red-800)}
+    .menu-desc{font-size:13px;color:var(--muted);line-height:1.45;margin-top:4px}
+
+    .contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:12px}
+    .contact-card{
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.88);
+      border:1px solid rgba(0,0,0,.06);
+      box-shadow: var(--shadow2);
+      padding:18px;
+    }
+    .list{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+    .list-item{
+      display:flex;gap:10px;align-items:flex-start;
+      padding:12px;border-radius:16px;
+      border:1px solid rgba(0,0,0,.06);
+      background: rgba(255,255,255,.9);
+    }
+    .ico{
+      width:34px;height:34px;border-radius:12px;
+      background: rgba(193,18,31,.12);
+      display:grid;place-items:center;
+      flex:0 0 auto;
+      font-weight:900;
+    }
+    .list-item strong{display:block;font-size:13px}
+    .list-item span{display:block;margin-top:3px;color:var(--muted);font-size:13px}
+
+    .map{
+      border-radius: var(--radius);
+      overflow:hidden;
+      border:1px solid rgba(0,0,0,.06);
+      box-shadow: var(--shadow2);
+      min-height:320px;
+      background: rgba(0,0,0,.04);
+    }
+    .map iframe{width:100%;height:100%;border:0}
+
+    footer{padding: 24px 0 90px;color:var(--muted);font-size:13px}
+    .footer-inner{
+      display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+      border-top:1px solid rgba(0,0,0,.06);
+      padding-top:18px;
+    }
+
+    .wa-float{
+      position:fixed;right:18px;bottom:18px;z-index:60;
+      display:flex;gap:10px;align-items:center;
+    }
+    .wa-pill{
+      display:none;
+      padding:12px 14px;border-radius:999px;
+      background: rgba(255,255,255,.92);
+      border:1px solid rgba(0,0,0,.06);
+      box-shadow: 0 16px 40px rgba(0,0,0,.12);
+      font-weight:700;font-size:13px;
+    }
+    .wa-btn{
+      width:54px;height:54px;border-radius:18px;
+      background: linear-gradient(135deg, #16a34a, #22c55e);
+      box-shadow: 0 18px 40px rgba(34,197,94,.28);
+      display:grid;place-items:center;
+      border:none;cursor:pointer;
+    }
+    .wa-btn svg{width:26px;height:26px;fill:white}
+
+    @media (max-width: 920px){
+      .hero-grid{grid-template-columns:1fr}
+      .contact-grid{grid-template-columns:1fr}
+      .grid-3{grid-template-columns:1fr}
+      .wa-pill{display:inline-flex}
+    }
+    @media (max-width: 520px){
+      nav{display:none}
+      .mini-cards{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="container">
+      <div class="topbar-inner">
+        <a class="brand" href="#home">
+          <div class="logo" title="Logo COKUY">
+
+            <!-- ===================================================== -->
+            <!-- FOTO PROFILE / LOGO DI SINI                            -->
+            <!-- Ganti src menjadi nama file logo kamu                  -->
+            <!-- contoh: src="logo.png" atau src="profil.jpg"           -->
+            <!-- ===================================================== -->
+            <img id="logoImg" src="c:\Users\andhi\Downloads\455958814_1455141078463540_6931051063752271194_n.jpg" alt="Logo COKUY" />
+
+            <span id="logoFallback" style="color:white;font-weight:900;font-size:14px;">C</span>
+          </div>
+
+          <div class="brand-title">
+            <strong>NASI COKUY</strong>
+            <span>Pedas • Gurih • Nendang</span>
+          </div>
+        </a>
+
+        <nav>
+          <a class="navlink" href="#menu">Menu</a>
+          <a class="navlink" href="#alamat">Alamat</a>
+          <a class="navlink" href="#kontak">Kontak</a>
+          <a class="btn btn-primary" href="#order">Pesan Sekarang</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="home" class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-card">
+          <div class="badge">🔥 Lagi hits — siap bikin kamu “cokot” lagi</div>
+          <h1>
+            Cokott Kuuyy<br />
+            <span style="color:var(--red-700)">Nasi hangat + lauk mantap</span>
+          </h1>
+          <p>
+            Menu simpel tapi nagih. Cocok buat makan siang, malam, atau saat butuh yang pedas gurih.
+            Tinggal klik WhatsApp, langsung kami proses.
+          </p>
+
+          <div class="hero-actions" id="order">
+            <a class="btn btn-primary" id="btnOrder" href="#" target="_blank" rel="noopener">
+              Chat WhatsApp →
+            </a>
+            <a class="btn" href="#menu">Lihat Menu</a>
+          </div>
+
+          <div class="meta">
+            <div class="chip">⏱️ Proses cepat</div>
+            <div class="chip">🍗 Lauk variatif</div>
+            <div class="chip">🌶️ Bisa request level pedas</div>
+          </div>
+        </div>
+
+        <!-- FOTO PRODUK DIHAPUS (karena tidak ada) -->
+        <div class="hero-side">
+          <div class="mini-cards">
+            <div class="mini">
+              <strong>Best Seller</strong>
+              <span>Ayam rica-rica</span>
+            </div>
+            <div class="mini">
+              <strong>Favorit Ramai</strong>
+              <span>Cumi-cumi</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section id="menu">
+        <div class="section-title">
+          <h2>Menu COKUY</h2>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="menu-top">
+              <div>
+                <div class="menu-name">Ayam rica-rica</div>
+                <div class="menu-desc">Pedas gurih, bikin nagih.</div>
+              </div>
+              <div class="menu-price">Rp 5.000</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="menu-top">
+              <div>
+                <div class="menu-name">Ayam kecap</div>
+                <div class="menu-desc">Manis gurih, cocok buat semua.</div>
+              </div>
+              <div class="menu-price">Rp 5.000</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="menu-top">
+              <div>
+                <div class="menu-name">Tempe teri</div>
+                <div class="menu-desc">Renyah & hemat, enak banget.</div>
+              </div>
+              <div class="menu-price">Rp 5.000</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="menu-top">
+              <div>
+                <div class="menu-name">Tongkol</div>
+                <div class="menu-desc">Gurih bumbu rumahan.</div>
+              </div>
+              <div class="menu-price">Rp 5.000</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="menu-top">
+              <div>
+                <div class="menu-name">Cumi-cumi</div>
+                <div class="menu-desc">Olahan cumi dengan bumbu cabai hijau</div>
+              </div>
+              <div class="menu-price">Rp 7.000</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="alamat">
+        <div class="section-title">
+          <h2>Alamat & Kontak</h2>
+          <p>Biar pembeli gampang order</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card" id="kontak">
+            <strong style="font-size:16px;">Nasi Cokot</strong>
+
+            <div class="list">
+              <div class="list-item">
+                <div class="ico">📍</div>
+                <div>
+                  <strong>Alamat</strong>
+                  <span id="alamatText">Jl. KSR Dadi Kusmayadi No.17, Tengah, Kec. Cibinong, Kabupaten Bogor, Jawa Barat 16914. (Seberang Sekolah Citra Nusa)</span>
+                </div>
+              </div>
+
+              <div class="list-item">
+                <div class="ico">📞</div>
+                <div>
+                  <strong>Kontak</strong>
+                  <span>
+                    WhatsApp: <span id="waText">+62 819-0206-2175</span><br />
+                    Instagram: <span id="igText">@nasicokuy_</span>
+                  </span>
+                </div>
+              </div>
+
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <a class="btn btn-primary" id="btnOrder2" href="#" target="_blank" rel="noopener">Chat WhatsApp</a>
+               <a class="btn" href="https://www.google.com/maps/place/SMA+Citra+Nusa/@-6.4730824,106.82963755,17z" target="_blank" rel="noopener">
+  Buka Google Maps
+</a>
+
+              </div>
+            </div>
+          </div>
+
+         <div class="map">
+  <iframe
+    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15857.531780808335!2d106.82963755!3d-6.473082400000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69c1efe5f87841%3A0x6dfd8b110f0d7413!2sSMA%20Citra%20Nusa!5e0!3m2!1sid!2sid!4v1769869867914!5m2!1sid!2sid"
+    width="100%"
+    height="100%"
+    style="border:0;"
+    allowfullscreen
+    loading="lazy"
+    referrerpolicy="no-referrer-when-downgrade">
+  </iframe>
+</div>
+
+</div>
+
+      </section>
+
+      <footer>
+        <div class="footer-inner">
+          <div>© <span id="year"></span> COKOT KUUYY.</div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a class="navlink" href="#menu">Menu</a>
+            <a class="navlink" href="#alamat">Alamat</a>
+            <a class="navlink" href="#order">Order</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <div class="wa-float">
+    <div class="wa-pill">Pesan via WhatsApp</div>
+    <button class="wa-btn" id="waFloatBtn" title="Chat WhatsApp">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M19.11 17.37c-.27-.14-1.6-.79-1.85-.88-.25-.09-.43-.14-.61.14-.18.27-.7.88-.86 1.06-.16.18-.32.2-.59.07-.27-.14-1.14-.42-2.17-1.34-.8-.71-1.34-1.6-1.5-1.87-.16-.27-.02-.42.12-.56.12-.12.27-.32.41-.48.14-.16.18-.27.27-.45.09-.18.05-.34-.02-.48-.07-.14-.61-1.48-.84-2.03-.22-.53-.45-.46-.61-.47h-.52c-.18 0-.48.07-.73.34-.25.27-.95.93-.95 2.26s.98 2.62 1.12 2.8c.14.18 1.93 2.95 4.68 4.13.65.28 1.15.45 1.54.58.65.21 1.25.18 1.72.11.52-.08 1.6-.65 1.82-1.28.23-.63.23-1.17.16-1.28-.07-.11-.25-.18-.52-.32z"/>
+        <path d="M26.67 5.33A13.28 13.28 0 0016.02 0C8.84 0 3 5.84 3 13.02c0 2.29.6 4.53 1.73 6.5L3 32l12.77-1.67a12.96 12.96 0 006.25 1.6h.01c7.18 0 13.02-5.84 13.02-13.02 0-3.48-1.36-6.75-3.38-8.58zM16.03 29.2h-.01a10.8 10.8 0 01-5.5-1.51l-.39-.23-7.58.99.99-7.39-.25-.38a10.78 10.78 0 01-1.66-5.77c0-5.96 4.85-10.8 10.81-10.8 2.88 0 5.58 1.12 7.62 3.16a10.74 10.74 0 013.18 7.64c0 5.96-4.85 10.8-10.81 10.8zM16.03 29.2h-.01a10.8 10.8 0 01-5.5-1.51l-.39-.23-7.58.99.99-7.39-.25-.38a10.78 10.78 0 01-1.66-5.77c0-5.96 4.85-10.8 10.81-10.8 2.88 0 5.58 1.12 7.62 3.16a10.74 10.74 0 013.18 7.64c0 5.96-4.85 10.8-10.81 10.8z"/>
+      </svg>
+    </button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
